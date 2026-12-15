@@ -3,12 +3,7 @@ cmake_minimum_required(VERSION 3.19..3.28)
 project(exampleProcessCloud LANGUAGES CXX)
 
 if(NOT YARP_FOUND)
-    set(_yarp_components os)
-    find_package(YARP 3.12 QUIET COMPONENTS ${_yarp_components})
-
-    if(NOT YARP_FOUND)
-        find_package(YARP 4.0 REQUIRED COMPONENTS ${_yarp_components})
-    endif()
+    find_package(YARP 4.0 REQUIRED COMPONENTS os)
 endif()
 
 if(NOT TARGET ROBOTICSLAB::YarpCloudUtils)
