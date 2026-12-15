@@ -21,11 +21,8 @@ set_property(GLOBAL APPEND PROPERTY _exported_dependencies YARP_sig)
 # Create alias target.
 add_library(ROBOTICSLAB::VisionInterfaces ALIAS VisionInterfaces)
 
-# FIXME: workaround for YARP 3.12+.
-set(ALLOW_DEVICE_PARAM_PARSER_GENERATION_DEFAULT_VALUE ON)
-
-option(ALLOW_DEVICE_PARAM_PARSER_GENERATION "Allow YARP to (re)build device param parsers"
-       ${ALLOW_DEVICE_PARAM_PARSER_GENERATION_DEFAULT_VALUE})
+# FIXME: workaround to overcome upstream breaking changes.
+set(ALLOW_DEVICE_PARAM_PARSER_GENERATION ON CACHE BOOL "Allow YARP to (re)build device param parsers")
 
 # YARP devices.
 add_subdirectory(ArucoDetector)

@@ -91,8 +91,8 @@ bool RgbdDetection::configure(yarp::os::ResourceFinder &rf)
         return false;
     }
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
-if (!iRGBDSensor->getDepthIntrinsicParam(depthIntrinsicParams))
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
+    if (!iRGBDSensor->getDepthIntrinsicParam(depthIntrinsicParams))
     {
         yCError(RGBD) << "Unable to retrieve depth intrinsic parameters";
         return false;

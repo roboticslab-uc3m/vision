@@ -101,7 +101,7 @@ int main(int argc, char * argv[])
             return 1;
         }
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
         if (!iRGBDSensor->getRgbIntrinsicParam(colorParams))
         {
             yError() << "Unable to retrieve RGB intrinsic parameters";

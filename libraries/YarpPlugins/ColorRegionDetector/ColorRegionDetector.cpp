@@ -2,8 +2,6 @@
 
 #include "ColorRegionDetector.hpp"
 
-#include <yarp/conf/version.h>
-
 #include <yarp/os/LogComponent.h>
 #include <yarp/os/LogStream.h>
 #include <yarp/os/Property.h>
@@ -58,11 +56,7 @@ yarp::dev::ReturnValue ColorRegionDetector::detect(const yarp::sig::Image & inYa
     if (numBlobs == 0)
     {
         travis.release();
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         return yarp::dev::ReturnValue_error_method_failed;
-#else
-        return yarp::dev::ReturnValue::return_code::return_value_error_method_failed;
-#endif
     }
 
     std::vector<cv::Rect> blobsRect;
@@ -70,11 +64,7 @@ yarp::dev::ReturnValue ColorRegionDetector::detect(const yarp::sig::Image & inYa
     if (!travis.getBlobsRect(blobsRect))
     {
         travis.release();
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         return yarp::dev::ReturnValue_error_method_failed;
-#else
-        return yarp::dev::ReturnValue::return_code::return_value_error_method_failed;
-#endif
     }
 
     for (const auto & blob : blobsRect)

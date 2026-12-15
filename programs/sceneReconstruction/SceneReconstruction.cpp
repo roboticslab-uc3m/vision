@@ -164,7 +164,7 @@ bool SceneReconstruction::configure(yarp::os::ResourceFinder & rf)
         return false;
     }
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     yarp::sig::IntrinsicParams depthIntrinsic;
 
     if (!iRGBDSensor->getDepthIntrinsicParam(depthIntrinsic))
@@ -210,7 +210,7 @@ bool SceneReconstruction::configure(yarp::os::ResourceFinder & rf)
     }
     else if (algorithm == "colored_kinfu")
     {
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
         yarp::sig::IntrinsicParams rgbIntrinsic;
 
         if (!iRGBDSensor->getRgbIntrinsicParam(rgbIntrinsic))

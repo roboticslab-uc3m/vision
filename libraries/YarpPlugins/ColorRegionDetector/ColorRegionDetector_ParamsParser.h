@@ -8,7 +8,7 @@
 // This is an automatically generated file. Please do not edit it.
 // It will be re-generated if the cmake flag ALLOW_DEVICE_PARAM_PARSER_GENERATION is ON.
 
-// Generated on: Wed Sep 23 21:02:38 2026
+// Generated on: Tue Dec 15 18:40:43 2026
 
 
 #ifndef COLORREGIONDETECTOR_PARAMSPARSER_H

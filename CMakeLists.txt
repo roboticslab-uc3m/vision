@@ -29,14 +29,8 @@ list(APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake
 
 # Hard dependencies.
 find_package(YCM 0.11 REQUIRED)
-set(_yarp_components os dev sig)
-set(_yarp_optional_components cv idl_tools pcl)
-find_package(YARP 3.12 QUIET COMPONENTS ${_yarp_components}
-                             OPTIONAL_COMPONENTS ${_yarp_optional_components})
-if(NOT YARP_FOUND)
-    find_package(YARP 4.0 REQUIRED COMPONENTS ${_yarp_components}
-                                   OPTIONAL_COMPONENTS ${_yarp_optional_components})
-endif()
+find_package(YARP 4.0 REQUIRED COMPONENTS os dev sig
+                               OPTIONAL_COMPONENTS cv idl_tools pcl)
 
 # Soft dependencies.
 find_package(OpenCV 4.6 QUIET)

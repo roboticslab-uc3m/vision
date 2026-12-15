@@ -6,8 +6,6 @@
  * @brief This example connects to a remote grabber (generally, RGB) device.
  */
 
-#include <yarp/conf/version.h>
-
 #include <yarp/os/LogStream.h>
 #include <yarp/os/Network.h>
 #include <yarp/os/Property.h>
@@ -55,29 +53,16 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    bool has;
-
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    if (iFrameGrabberControls->hasFeature(yarp::dev::cameraFeature_id_t::YARP_FEATURE_ZOOM, has))
-#else
-    if (iFrameGrabberControls->hasFeature(YARP_FEATURE_ZOOM, &has))
-#endif
+    if (bool has; iFrameGrabberControls->hasFeature(yarp::dev::cameraFeature_id_t::YARP_FEATURE_ZOOM, has) && has)
     {
-        if (has)
-        {
-            double val;
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-            iFrameGrabberControls->getFeature(yarp::dev::cameraFeature_id_t::YARP_FEATURE_ZOOM, val);
-#else
-            iFrameGrabberControls->getFeature(YARP_FEATURE_ZOOM, &val);
-#endif
-            yInfo() << "Zoom feature:" << val;
-        }
-        else
-            yInfo() << "Zoom feature: not supported";
+        double val;
+        iFrameGrabberControls->getFeature(yarp::dev::cameraFeature_id_t::YARP_FEATURE_ZOOM, val);
+        yInfo() << "Zoom feature:" << val;
     }
     else
-        yWarning() << "iFrameGrabberControls->hasFeature() failed";
+    {
+        yWarning() << "iFrameGrabberControls->hasFeature() failed or zoom feature not supported";
+    }
 
     // The following delay should avoid bad status
     yarp::os::Time::delay(1.0);

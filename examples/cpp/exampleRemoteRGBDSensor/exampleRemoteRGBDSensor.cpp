@@ -6,10 +6,6 @@
  * @brief This example connects to a remote IRGBDSensor device.
  */
 
-#include <cstdio>
-
-#include <yarp/conf/version.h>
-
 #include <yarp/os/LogStream.h>
 #include <yarp/os/Network.h>
 #include <yarp/os/Property.h>
@@ -64,11 +60,7 @@ int main(int argc, char * argv[])
     // The following delay should avoid bad status
     yarp::os::SystemClock::delaySystem(1.0);
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     if (yarp::dev::IRGBDSensor::RGBDSensor_status status; iRGBDSensor->getSensorStatus(status) && status == yarp::dev::IRGBDSensor::RGBD_SENSOR_OK_IN_USE)
-#else
-    if (yarp::dev::IRGBDSensor::RGBDSensor_status status; (status = iRGBDSensor->getSensorStatus()) == yarp::dev::IRGBDSensor::RGBD_SENSOR_OK_IN_USE)
-#endif
     {
         yInfo() << "Status: RGBD_SENSOR_OK_IN_USE (good!)";
     }

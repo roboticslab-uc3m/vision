@@ -30,7 +30,7 @@ void SegmentorThread::setOutPort(yarp::os::Port * _pOutPort)
 /************************************************************************/
 void SegmentorThread::init(yarp::os::ResourceFinder & rf)
 {
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     yarp::sig::IntrinsicParams rgbIntrinsicParams;
     yarp::sig::IntrinsicParams depthIntrinsicParams;
 
