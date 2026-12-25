@@ -1,4 +1,4 @@
-# YarpCloudUtils: point cloud utilities for YARP {#yarpcloudutils}
+# YarpCloudUtils: point cloud utilities for YARP
 
 This library contains a collection of free functions that aim to provide support
 for the family of `yarp::sig::PointCloud<T>` template specializations. For the time

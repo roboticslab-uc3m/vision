@@ -17,7 +17,7 @@
  * @defgroup YarpCloudUtils
  * @brief Collection of cloud-related utilities for YARP.
  *
- * @see [Instructions](@ref yarpcloudutils).
+ * @see [Instructions](libraries/YarpCloudUtils/README.md)
  * @see @cite lukawski2024jjaa
  */
 
@@ -100,7 +100,7 @@ bool loadPLY(const std::string & filename, yarp::sig::PointCloud<T> & cloud)
  * @ingroup YarpCloudUtils
  * @brief Constructs a triangular polygon mesh from a point cloud.
  *
- * @note Implements a set of PCL algorithms. Refer to [instructions](@ref yarpcloudutils).
+ * @note Implements a set of PCL algorithms. Refer to [instructions](libraries/YarpCloudUtils/README.md).
  *
  * @param cloud Input cloud.
  * @param meshPoints Cloud of vertices of the resulting polygon mesh.
@@ -120,7 +120,7 @@ bool meshFromCloud(const yarp::sig::PointCloud<T1> & cloud,
  * @ingroup YarpCloudUtils
  * @brief Constructs a triangular polygon mesh from a point cloud.
  *
- * @note Implements a set of PCL algorithms. Refer to [instructions](@ref yarpcloudutils).
+ * @note Implements a set of PCL algorithms. Refer to [instructions](libraries/YarpCloudUtils/README.md).
  *
  * @param cloud Input cloud.
  * @param meshPoints Cloud of vertices of the resulting polygon mesh.
@@ -142,7 +142,7 @@ bool meshFromCloud(const yarp::sig::PointCloud<T1> & cloud,
  * @ingroup YarpCloudUtils
  * @brief Processes a cloud of points.
  *
- * @note Implements a set of PCL algorithms. Refer to [instructions](@ref yarpcloudutils).
+ * @note Implements a set of PCL algorithms. Refer to [instructions](libraries/YarpCloudUtils/README.md).
  *
  * @param cloud Input cloud.
  * @param meshPoints Cloud of vertices of the resulting polygon mesh.
@@ -161,7 +161,7 @@ bool processCloud(const yarp::sig::PointCloud<T1> & in,
  * @ingroup YarpCloudUtils
  * @brief Processes a cloud of points.
  *
- * @note Implements a set of PCL algorithms. Refer to [instructions](@ref yarpcloudutils).
+ * @note Implements a set of PCL algorithms. Refer to [instructions](libraries/YarpCloudUtils/README.md).
  *
  * @param cloud Input cloud.
  * @param meshPoints Cloud of vertices of the resulting polygon mesh.
