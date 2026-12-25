@@ -55,7 +55,6 @@ yarp_install(DIRECTORY contexts/sensors
 yarp_install(FILES applications/visionFakeSensors.xml
                    applications/visionSensors.xml
                    applications/visionTools.xml
-                   applications/ymanager.ini
              DESTINATION ${ROBOTICSLAB-VISION_APPLICATIONS_INSTALL_DIR})
 
 if(ENABLE_rgbdDetection)
@@ -67,3 +66,6 @@ if(ENABLE_rgbDetection)
     yarp_install(FILES applications/example_rgbDetection.xml
                  DESTINATION ${ROBOTICSLAB-VISION_APPLICATIONS_INSTALL_DIR})
 endif()
+
+yarp_install(DIRECTORY contexts/yarpmanager
+             DESTINATION ${ROBOTICSLAB-VISION_CONTEXTS_INSTALL_DIR})
