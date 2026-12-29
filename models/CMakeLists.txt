@@ -42,7 +42,7 @@ if(DOWNLOAD_MODELS)
     # format: set(_var [_url_1 _sha1_1] [_url_2 _sha1_2] ...)
 
     if (ENABLE_DnnDetector)
-        set(_yolov3-tiny https://web.archive.org/web/20250416004738/https://pjreddie.com/media/files/yolov3-tiny.weights 40f3c11883bef62fd850213bc14266632ed4414f
+        set(_yolov3-tiny https://data.pjreddie.com/files/yolov3-tiny.weights 40f3c11883bef62fd850213bc14266632ed4414f
                          https://raw.githubusercontent.com/pjreddie/darknet/17d4774/cfg/yolov3-tiny.cfg 46282cefe5cf7a248b69d528d3372f5cf1ddf39d)
 
         set(_yolov8n https://raw.githubusercontent.com/yoobright/yolo-onnx/bbaf44a/yolov8n.onnx fd907de5578fb195d927ba31e564e3d2f694e966)
