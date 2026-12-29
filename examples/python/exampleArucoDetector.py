@@ -30,14 +30,14 @@ if not iDetector.detect(yarpImgRgb, detectedObjects):
     raise SystemExit
 
 for i in range(detectedObjects.size()):
-    tlX = detectedObjects.get(i).asDict().find("tlx").asFloat32()
-    tlY = detectedObjects.get(i).asDict().find("tly").asFloat32()
-    trX = detectedObjects.get(i).asDict().find("trx").asFloat32()
-    trY = detectedObjects.get(i).asDict().find("try").asFloat32()
-    brX = detectedObjects.get(i).asDict().find("brx").asFloat32()
-    brY = detectedObjects.get(i).asDict().find("bry").asFloat32()
-    blX = detectedObjects.get(i).asDict().find("blx").asFloat32()
-    blY = detectedObjects.get(i).asDict().find("bly").asFloat32()
-    text = detectedObjects.get(i).asDict().find("text").asInt32()
+    tlX = detectedObjects.get(i).asList().find("tlx").asInt32()
+    tlY = detectedObjects.get(i).asList().find("tly").asInt32()
+    trX = detectedObjects.get(i).asList().find("trx").asInt32()
+    trY = detectedObjects.get(i).asList().find("try").asInt32()
+    brX = detectedObjects.get(i).asList().find("brx").asInt32()
+    brY = detectedObjects.get(i).asList().find("bry").asInt32()
+    blX = detectedObjects.get(i).asList().find("blx").asInt32()
+    blY = detectedObjects.get(i).asList().find("bly").asInt32()
+    id = detectedObjects.get(i).asList().find("id").asInt32()
 
-    print("aruco%d [[%f,%f],[%f,%f],[%f,%f],[%f,%f]]: \"%d\"" % (i, tlX, tlY, trX, trY, brX, brY, blX, blY, text))
+    print("aruco%d [[%d,%d],[%d,%d],[%d,%d],[%d,%d]]: \"%d\"" % (i, tlX, tlY, trX, trY, brX, brY, blX, blY, id))

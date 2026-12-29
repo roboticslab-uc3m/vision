@@ -29,9 +29,9 @@ if not iDetector.detect(yarpImgRgb, detectedObjects) or detectedObjects.size() =
     print('Detector failed')
     raise SystemExit
 
-detectedObject = detectedObjects.get(0).asDict()
+detectedObject = detectedObjects.get(0).asList()
 
 print("tlx: %d" % detectedObject.find("tlx").asInt32()) # 100
-print("tly: %d" % detectedObject.find("brx").asInt32()) # 200
-print("brx: %d" % detectedObject.find("tly").asInt32()) # 50
-print("bry: %d" % detectedObject.find("bry").asInt32()) # 150
+print("tly: %d" % detectedObject.find("tly").asInt32()) # 50
+print("brx: %d" % detectedObject.find("brx").asInt32()) # 201
+print("bry: %d" % detectedObject.find("bry").asInt32()) # 151

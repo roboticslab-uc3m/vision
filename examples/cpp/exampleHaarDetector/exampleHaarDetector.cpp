@@ -60,7 +60,7 @@ int main(int argc, char * argv[])
     yInfo() << "tlx:" << detectedObject->find("tlx").asInt32(); // 90
     yInfo() << "tly:" << detectedObject->find("tly").asInt32(); // 68
     yInfo() << "brx:" << detectedObject->find("brx").asInt32(); // 168
-    yInfo() << "bry:" << detectedObject->find("bry").asInt32(); // 14
+    yInfo() << "bry:" << detectedObject->find("bry").asInt32(); // 146
 
     const auto * landmarks = detectedObject->find("landmarks").asList();
 
