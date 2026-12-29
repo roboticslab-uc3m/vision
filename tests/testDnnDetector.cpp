@@ -107,7 +107,7 @@ public:
             {"framework", yarp::os::Value("onnx")},
             {"backend", yarp::os::Value("default")},
             {"target", yarp::os::Value("cpu")},
-            {"confThreshold", yarp::os::Value(0.2)} // avoid false positives
+            {"confThreshold", yarp::os::Value(0.5)} // avoid false positives
         };
 
         if (!detectorDevice.open(deviceOptions))
