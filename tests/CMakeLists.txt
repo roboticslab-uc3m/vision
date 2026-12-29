@@ -43,6 +43,10 @@ if(ENABLE_tests)
                                               ROBOTICSLAB::VisionInterfaces
                                               gtest_main)
 
+        if(OpenCV_VERSION VERSION_LESS 5)
+            target_compile_definitions(testDnnDetector PRIVATE LEGACY_OPENCV4)
+        endif()
+
         gtest_discover_tests(testDnnDetector)
     endif()
 

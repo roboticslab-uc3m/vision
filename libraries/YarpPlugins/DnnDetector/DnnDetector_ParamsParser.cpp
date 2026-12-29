@@ -8,7 +8,7 @@
 // This is an automatically generated file. Please do not edit it.
 // It will be re-generated if the cmake flag ALLOW_DEVICE_PARAM_PARSER_GENERATION is ON.
 
-// Generated on: Tue Dec 15 18:40:43 2026
+// Generated on: Tue Dec 29 15:58:27 2026
 
 
 #include "DnnDetector_ParamsParser.h"
@@ -130,7 +130,9 @@ bool      DnnDetector_ParamsParser::parseParams(const yarp::os::Searchable & con
         }
         else
         {
-            yCInfo(DnnDetectorParamsCOMPONENT) << "Parameter 'trainedModel' using DEFAULT value:" << m_trainedModel;
+            yCError(DnnDetectorParamsCOMPONENT) << "Mandatory parameter 'trainedModel' not found!";
+            yCError(DnnDetectorParamsCOMPONENT) << "Description of the parameter: trained model file";
+            return false;
         }
         prop_check.unput("trainedModel");
     }
@@ -309,8 +311,8 @@ std::string      DnnDetector_ParamsParser::getDocumentationOfDeviceParams() cons
     doc = doc + std::string("'nmsThreshold': non maximum suppression threshold\n");
     doc = doc + std::string("\n");
     doc = doc + std::string("Here are some examples of invocation command with yarpdev, with all params:\n");
-    doc = doc + " yarpdev --device DnnDetector --trainedModel yolov3-tiny/yolov3-tiny.weights --configDNNModel yolov3-tiny/yolov3-tiny.cfg --framework darknet --classesTrainedModel coco-object-categories.txt --backend cuda --target cpu --scale 0.00392 --mean 0.0 --confThreshold 0.1 --nmsThreshold 0.4\n";
+    doc = doc + " yarpdev --device DnnDetector --trainedModel yolo/yolov8n.onnx --configDNNModel <optional_value> --framework onnx --classesTrainedModel coco-object-categories.txt --backend default --target cpu --scale 0.00392 --mean 0.0 --confThreshold 0.1 --nmsThreshold 0.4\n";
     doc = doc + std::string("Using only mandatory params:\n");
-    doc = doc + " yarpdev --device DnnDetector\n";
+    doc = doc + " yarpdev --device DnnDetector --trainedModel yolo/yolov8n.onnx\n";
     doc = doc + std::string("=============================================\n\n");    return doc;
 }

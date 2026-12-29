@@ -8,7 +8,7 @@
 // This is an automatically generated file. Please do not edit it.
 // It will be re-generated if the cmake flag ALLOW_DEVICE_PARAM_PARSER_GENERATION is ON.
 
-// Generated on: Tue Dec 15 18:40:43 2026
+// Generated on: Tue Dec 29 15:58:27 2026
 
 
 #ifndef DNNDETECTOR_PARAMSPARSER_H
@@ -23,26 +23,26 @@
 * This class is the parameters parser for class DnnDetector.
 *
 * These are the used parameters:
-* | Group name | Parameter name      | Type   | Units | Default Value                   | Required | Description                       | Notes                 |
-* |:----------:|:-------------------:|:------:|:-----:|:-------------------------------:|:--------:|:---------------------------------:|:---------------------:|
-* | -          | trainedModel        | string | -     | yolov3-tiny/yolov3-tiny.weights | 0        | trained model file                | -                     |
-* | -          | configDNNModel      | string | -     | yolov3-tiny/yolov3-tiny.cfg     | 0        | configuration file                | -                     |
-* | -          | framework           | string | -     | darknet                         | 0        | framework                         | -                     |
-* | -          | classesTrainedModel | string | -     | coco-object-categories.txt      | 0        | file with trained classes         | -                     |
-* | -          | backend             | string | -     | cuda                            | 0        | backend                           | default, opencv, cuda |
-* | -          | target              | string | -     | cpu                             | 0        | target device                     | cpu, opencl, cuda     |
-* | -          | scale               | float  | -     | 0.00392                         | 0        | scale                             | -                     |
-* | -          | mean                | double | -     | 0.0                             | 0        | mean                              | -                     |
-* | -          | confThreshold       | float  | -     | 0.1                             | 0        | confidence threshold              | -                     |
-* | -          | nmsThreshold        | float  | -     | 0.4                             | 0        | non maximum suppression threshold | -                     |
+* | Group name | Parameter name      | Type   | Units | Default Value              | Required | Description                       | Notes                    |
+* |:----------:|:-------------------:|:------:|:-----:|:--------------------------:|:--------:|:---------------------------------:|:------------------------:|
+* | -          | trainedModel        | string | -     | yolo/yolov8n.onnx          | 1        | trained model file                | -                        |
+* | -          | configDNNModel      | string | -     | -                          | 0        | configuration file                | legacy, used for darknet |
+* | -          | framework           | string | -     | onnx                       | 0        | framework                         | onnx                     |
+* | -          | classesTrainedModel | string | -     | coco-object-categories.txt | 0        | file with trained classes         | -                        |
+* | -          | backend             | string | -     | default                    | 0        | backend                           | default, opencv, cuda    |
+* | -          | target              | string | -     | cpu                        | 0        | target device                     | cpu, opencl, cuda        |
+* | -          | scale               | float  | -     | 0.00392                    | 0        | scale                             | -                        |
+* | -          | mean                | double | -     | 0.0                        | 0        | mean                              | -                        |
+* | -          | confThreshold       | float  | -     | 0.1                        | 0        | confidence threshold              | -                        |
+* | -          | nmsThreshold        | float  | -     | 0.4                        | 0        | non maximum suppression threshold | -                        |
 *
 * The device can be launched by yarpdev using one of the following examples (with and without all optional parameters):
 * \code{.unparsed}
-* yarpdev --device DnnDetector --trainedModel yolov3-tiny/yolov3-tiny.weights --configDNNModel yolov3-tiny/yolov3-tiny.cfg --framework darknet --classesTrainedModel coco-object-categories.txt --backend cuda --target cpu --scale 0.00392 --mean 0.0 --confThreshold 0.1 --nmsThreshold 0.4
+* yarpdev --device DnnDetector --trainedModel yolo/yolov8n.onnx --configDNNModel <optional_value> --framework onnx --classesTrainedModel coco-object-categories.txt --backend default --target cpu --scale 0.00392 --mean 0.0 --confThreshold 0.1 --nmsThreshold 0.4
 * \endcode
 *
 * \code{.unparsed}
-* yarpdev --device DnnDetector
+* yarpdev --device DnnDetector --trainedModel yolo/yolov8n.onnx
 * \endcode
 *
 */
@@ -66,22 +66,22 @@ public:
 
     std::string m_provided_configuration;
 
-    const std::string m_trainedModel_defaultValue = {"yolov3-tiny/yolov3-tiny.weights"};
-    const std::string m_configDNNModel_defaultValue = {"yolov3-tiny/yolov3-tiny.cfg"};
-    const std::string m_framework_defaultValue = {"darknet"};
+    const std::string m_trainedModel_defaultValue = {"yolo/yolov8n.onnx"};
+    const std::string m_configDNNModel_defaultValue = {""};
+    const std::string m_framework_defaultValue = {"onnx"};
     const std::string m_classesTrainedModel_defaultValue = {"coco-object-categories.txt"};
-    const std::string m_backend_defaultValue = {"cuda"};
+    const std::string m_backend_defaultValue = {"default"};
     const std::string m_target_defaultValue = {"cpu"};
     const std::string m_scale_defaultValue = {"0.00392"};
     const std::string m_mean_defaultValue = {"0.0"};
     const std::string m_confThreshold_defaultValue = {"0.1"};
     const std::string m_nmsThreshold_defaultValue = {"0.4"};
 
-    std::string m_trainedModel = {"yolov3-tiny/yolov3-tiny.weights"};
-    std::string m_configDNNModel = {"yolov3-tiny/yolov3-tiny.cfg"};
-    std::string m_framework = {"darknet"};
+    std::string m_trainedModel = {"yolo/yolov8n.onnx"};
+    std::string m_configDNNModel = {}; //This default value of this string is an empty string. It is highly recommended to provide a suggested value also for optional string parameters.
+    std::string m_framework = {"onnx"};
     std::string m_classesTrainedModel = {"coco-object-categories.txt"};
-    std::string m_backend = {"cuda"};
+    std::string m_backend = {"default"};
     std::string m_target = {"cpu"};
     float m_scale = {0.00392};
     double m_mean = {0.0};
