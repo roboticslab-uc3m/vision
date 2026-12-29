@@ -35,13 +35,29 @@ bool DnnDetector::open(yarp::os::Searchable & config)
     {
         backend = cv::dnn::Backend::DNN_BACKEND_DEFAULT;
     }
+    else if (m_backend == "openvino")
+    {
+        backend = cv::dnn::DNN_BACKEND_INFERENCE_ENGINE;
+    }
     else if (m_backend == "opencv")
     {
         backend = cv::dnn::DNN_BACKEND_OPENCV;
     }
+    else if (m_backend == "vkcom")
+    {
+        backend = cv::dnn::DNN_BACKEND_VKCOM;
+    }
     else if (m_backend == "cuda")
     {
         backend = cv::dnn::DNN_BACKEND_CUDA;
+    }
+    else if (m_backend == "webnn")
+    {
+        backend = cv::dnn::DNN_BACKEND_WEBNN;
+    }
+    else if (m_backend == "cann")
+    {
+        backend = cv::dnn::DNN_BACKEND_CANN;
     }
     else
     {
@@ -59,9 +75,41 @@ bool DnnDetector::open(yarp::os::Searchable & config)
     {
         target = cv::dnn::DNN_TARGET_OPENCL;
     }
+    else if (m_target == "opencl_fp16")
+    {
+        target = cv::dnn::DNN_TARGET_OPENCL_FP16;
+    }
+    else if (m_target == "myriad")
+    {
+        target = cv::dnn::DNN_TARGET_MYRIAD;
+    }
+    else if (m_target == "vulkan")
+    {
+        target = cv::dnn::DNN_TARGET_VULKAN;
+    }
+    else if (m_target == "fpga")
+    {
+        target = cv::dnn::DNN_TARGET_FPGA;
+    }
     else if (m_target == "cuda")
     {
         target = cv::dnn::DNN_TARGET_CUDA;
+    }
+    else if (m_target == "cuda_fp16")
+    {
+        target = cv::dnn::DNN_TARGET_CUDA_FP16;
+    }
+    else if (m_target == "hddl")
+    {
+        target = cv::dnn::DNN_TARGET_HDDL;
+    }
+    else if (m_target == "npu")
+    {
+        target = cv::dnn::DNN_TARGET_NPU;
+    }
+    else if (m_target == "cpu_fp16")
+    {
+        target = cv::dnn::DNN_TARGET_CPU_FP16;
     }
     else
     {
