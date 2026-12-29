@@ -106,7 +106,8 @@ public:
             {"classesTrainedModel", yarp::os::Value("coco-object-categories.txt")},
             {"framework", yarp::os::Value("onnx")},
             {"backend", yarp::os::Value("default")},
-            {"target", yarp::os::Value("cpu")}
+            {"target", yarp::os::Value("cpu")},
+            {"confThreshold", yarp::os::Value(0.2)} // avoid false positives
         };
 
         if (!detectorDevice.open(deviceOptions))
