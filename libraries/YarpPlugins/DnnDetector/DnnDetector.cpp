@@ -262,7 +262,10 @@ void DnnDetector::postprocess(const cv::Size & size, const std::vector<cv::Mat> 
 
             if (rowCount <= 0 || columnCount <= 0)
             {
-                yCWarning(DNN) << "Unsupported ONNX output shape:" << out.size;
+                yCWarning(DNN) << "Unsupported ONNX output shape:"
+                               << "dims=" << out.dims
+                               << "rows=" << out.rows
+                               << "cols=" << out.cols;
                 continue;
             }
 
