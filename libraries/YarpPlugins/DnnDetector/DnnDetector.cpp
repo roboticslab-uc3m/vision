@@ -1,5 +1,8 @@
 // -*- mode:C++; tab-width:4; c-basic-offset:4; indent-tabs-mode:nil -*-
 
+#include <cctype>
+
+#include <algorithm>
 #include <fstream>
 
 #include <yarp/os/LogComponent.h>
@@ -69,16 +72,9 @@ bool DnnDetector::open(yarp::os::Searchable & config)
     yarp::os::ResourceFinder rf;
     rf.setDefaultContext("DnnDetector");
 
-    // Set model and config path from the resource finder.
     std::string modelPath = rf.findFileByName(m_trainedModel);
     std::string configDNNPath = rf.findFileByName(m_configDNNModel);
     std::string classesPath = rf.findFileByName(m_classesTrainedModel);
-
-    if (configDNNPath.empty())
-    {
-        yCError(DNN) << "No config dnn file!";
-        return false;
-    }
 
     if (modelPath.empty())
     {
@@ -86,7 +82,6 @@ bool DnnDetector::open(yarp::os::Searchable & config)
         return false;
     }
 
-    // Open file with classes names.
     std::ifstream ifs(classesPath.c_str());
 
     if (!ifs.is_open())
@@ -102,13 +97,26 @@ bool DnnDetector::open(yarp::os::Searchable & config)
         classes.push_back(std::move(line));
     }
 
-    // Load a model.
-    net = cv::dnn::readNet(modelPath, configDNNPath, m_framework);
+    try
+    {
+        net = cv::dnn::readNet(modelPath, configDNNPath, m_framework);
+    }
+    catch (const cv::Exception & ex)
+    {
+        yCError(DNN) << "Failed to load DNN model:" << ex.what();
+        return false;
+    }
+
     net.setPreferableBackend(backend);
     net.setPreferableTarget(target);
     outNames = net.getUnconnectedOutLayersNames();
 
     mean = {m_mean, m_mean, m_mean};
+
+    usingOnnxModel =
+        m_framework == "onnx" ||
+        modelPath.size() >= 5 &&
+        modelPath.compare(modelPath.size() - 5, 5, ".onnx") == 0;
 
     return true;
 }
@@ -139,13 +147,37 @@ void DnnDetector::preprocess(const cv::Mat & frame)
 {
     cv::Mat blob;
 
-    // Create a 4D blob from a frame.
-    cv::dnn::blobFromImage(frame, blob, 1.0, frame.size(), cv::Scalar(), true, false, CV_8U);
+    if (usingOnnxModel)
+    {
+        constexpr int inputSize = 640;
 
-    // Run a model.
+        letterboxScale = std::min(static_cast<float>(inputSize) / frame.cols,
+                                  static_cast<float>(inputSize) / frame.rows);
+
+        cv::Mat resized;
+
+        cv::Size resizedSize(cvRound(frame.cols * letterboxScale),
+                             cvRound(frame.rows * letterboxScale));
+
+        cv::resize(frame, resized, resizedSize);
+
+        cv::Mat letterboxed(inputSize, inputSize, CV_8UC3, cv::Scalar(114, 114, 114));
+        letterboxPadX = (inputSize - resized.cols) / 2;
+        letterboxPadY = (inputSize - resized.rows) / 2;
+
+        resized.copyTo(letterboxed(cv::Rect(letterboxPadX, letterboxPadY, resized.cols, resized.rows)));
+
+        cv::dnn::blobFromImage(letterboxed, blob, 1.0, cv::Size(inputSize, inputSize),
+                               cv::Scalar(), true, false, CV_32F);
+    }
+    else
+    {
+        cv::dnn::blobFromImage(frame, blob, 1.0, frame.size(), cv::Scalar(), true, false, CV_8U);
+    }
+
     net.setInput(blob, "", m_scale, mean);
 
-    if (net.getLayer(0)->outputNameToIndex("im_info") != -1) // Faster-RCNN or R-FCN
+    if (!usingOnnxModel && net.getLayer(0)->outputNameToIndex("im_info") != -1) // Faster-RCNN or R-FCN
     {
         cv::Mat imInfo(1, 3, CV_32F);
         imInfo.at<float>(0, 0) = static_cast<float>(frame.rows);
@@ -159,14 +191,193 @@ void DnnDetector::preprocess(const cv::Mat & frame)
 
 void DnnDetector::postprocess(const cv::Size & size, const std::vector<cv::Mat> & outs, yarp::os::Bottle & detectedObjects)
 {
-    std::vector<int> outLayers = net.getUnconnectedOutLayers();
-    std::string outLayerType = net.getLayer(outLayers[0])->type;
+    std::string outLayerType;
+
+    if (!usingOnnxModel)
+    {
+        std::vector<int> outLayers = net.getUnconnectedOutLayers();
+
+        if (outLayers.empty())
+        {
+            yCWarning(DNN) << "Network has no unconnected output layers";
+            return;
+        }
+
+        outLayerType = net.getLayer(outLayers[0])->type;
+    }
 
     std::vector<int> classIds;
     std::vector<float> confidences;
     std::vector<cv::Rect> boxes;
 
-    if (outLayerType == "DetectionOutput")
+    if (usingOnnxModel)
+    {
+        const int classCount = static_cast<int>(classes.size());
+
+        for (const cv::Mat & out : outs)
+        {
+            const auto * data = reinterpret_cast<const float *>(out.ptr<float>());
+
+            int rowCount = 0;
+            int columnCount = 0;
+            bool rowMajor = true;
+
+            if (out.dims == 2)
+            {
+                if (out.cols == classCount + 4 || out.cols == classCount + 5)
+                {
+                    rowCount = out.rows;
+                    columnCount = out.cols;
+                }
+                else if (out.rows == classCount + 4 || out.rows == classCount + 5)
+                {
+                    rowCount = out.cols;
+                    columnCount = out.rows;
+                    rowMajor = false;
+                }
+            }
+            else if (out.dims == 3)
+            {
+                const int dim0 = out.size[0];
+                const int dim1 = out.size[1];
+                const int dim2 = out.size[2];
+
+                if (dim0 != 1)
+                {
+                    continue;
+                }
+
+                if (dim2 == classCount + 4 || dim2 == classCount + 5)
+                {
+                    rowCount = dim1;
+                    columnCount = dim2;
+                }
+                else if (dim1 == classCount + 4 || dim1 == classCount + 5)
+                {
+                    rowCount = dim2;
+                    columnCount = dim1;
+                    rowMajor = false;
+                }
+            }
+
+            if (rowCount <= 0 || columnCount <= 0)
+            {
+                yCWarning(DNN) << "Unsupported ONNX output shape:" << out.size;
+                continue;
+            }
+
+            for (int i = 0; i < rowCount; ++i)
+            {
+                const float * row = rowMajor ? data + i * columnCount : nullptr;
+
+                float cx;
+                float cy;
+                float width;
+                float height;
+                float objectness = 1.0f;
+                int classId = 0;
+                float confidence = 0.0f;
+
+                if (rowMajor)
+                {
+                    cx = row[0];
+                    cy = row[1];
+                    width = row[2];
+                    height = row[3];
+
+                    if (columnCount == classCount + 5)
+                    {
+                        objectness = row[4];
+
+                        for (int c = 0; c < columnCount - 5; ++c)
+                        {
+                            if (row[5 + c] * objectness > confidence)
+                            {
+                                confidence = row[5 + c] * objectness;
+                                classId = c;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        for (int c = 0; c < columnCount - 4; ++c)
+                        {
+                            if (row[4 + c] > confidence)
+                            {
+                                confidence = row[4 + c];
+                                classId = c;
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    cx = data[i];
+                    cy = data[rowCount + i];
+                    width = data[rowCount * 2 + i];
+                    height = data[rowCount * 3 + i];
+
+                    if (columnCount == classCount + 5)
+                    {
+                        objectness = data[rowCount * 4 + i];
+
+                        for (int c = 0; c < classCount; ++c)
+                        {
+                            const float candidate =
+                                data[rowCount * (5 + c) + i] * objectness;
+
+                            if (candidate > confidence)
+                            {
+                                confidence = candidate;
+                                classId = c;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        for (int c = 0; c < classCount; ++c)
+                        {
+                            if (data[rowCount * (4 + c) + i] > confidence)
+                            {
+                                confidence = data[rowCount * (4 + c) + i];
+                                classId = c;
+                            }
+                        }
+                    }
+                }
+
+                if (confidence <= m_confThreshold)
+                {
+                    continue;
+                }
+
+                const float centerX = (cx - letterboxPadX) / letterboxScale;
+                const float centerY = (cy - letterboxPadY) / letterboxScale;
+                const float boxWidth = width / letterboxScale;
+                const float boxHeight = height / letterboxScale;
+
+                int left = cvRound(centerX - boxWidth * 0.5f);
+                int top = cvRound(centerY - boxHeight * 0.5f);
+                int boxW = cvRound(boxWidth);
+                int boxH = cvRound(boxHeight);
+
+                left = std::max(0, left);
+                top = std::max(0, top);
+                boxW = std::min(boxW, size.width - left);
+                boxH = std::min(boxH, size.height - top);
+
+                if (boxW <= 0 || boxH <= 0)
+                {
+                    continue;
+                }
+
+                classIds.push_back(classId);
+                confidences.push_back(confidence);
+                boxes.emplace_back(left, top, boxW, boxH);
+            }
+        }
+    }
+    else if (outLayerType == "DetectionOutput")
     {
         // Network produces output blob with a shape 1x1xNx7 where N is a number of
         // detections and an every detection is a vector of values
@@ -250,6 +461,16 @@ void DnnDetector::postprocess(const cv::Size & size, const std::vector<cv::Mat> 
 
     for (auto idx : indices)
     {
+        if (idx < 0 ||
+            idx >= static_cast<int>(boxes.size()) ||
+            idx >= static_cast<int>(classIds.size()) ||
+            idx >= static_cast<int>(confidences.size()) ||
+            classIds[idx] < 0 ||
+            classIds[idx] >= static_cast<int>(classes.size()))
+        {
+            continue;
+        }
+
         const cv::Rect & box = boxes[idx];
         float confidence = confidences[idx];
         const std::string className = classes[classIds[idx]];

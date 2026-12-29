@@ -45,7 +45,10 @@ if(DOWNLOAD_MODELS)
         set(_yolov3-tiny https://web.archive.org/web/20250416004738/https://pjreddie.com/media/files/yolov3-tiny.weights 40f3c11883bef62fd850213bc14266632ed4414f
                          https://raw.githubusercontent.com/pjreddie/darknet/17d4774/cfg/yolov3-tiny.cfg 46282cefe5cf7a248b69d528d3372f5cf1ddf39d)
 
-        _download_model(yolov3-tiny "${_yolov3-tiny}")
+        set(_yolov8n https://raw.githubusercontent.com/yoobright/yolo-onnx/bbaf44a/yolov8n.onnx fd907de5578fb195d927ba31e564e3d2f694e966)
+
+        _download_model(yolo "${_yolov3-tiny}")
+        _download_model(yolo "${_yolov8n}")
     endif()
 
     if(ENABLE_HaarDetector)

@@ -29,6 +29,10 @@ private:
     std::vector<std::string> outNames;
 
     cv::Scalar mean;
+    bool usingOnnxModel {false};
+    float letterboxScale {1.0f};
+    int letterboxPadX {0};
+    int letterboxPadY {0};
 
     void preprocess(const cv::Mat & frame);
     void postprocess(const cv::Size & size, const std::vector<cv::Mat> & outs, yarp::os::Bottle & detectedObjects);

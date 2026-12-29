@@ -21,10 +21,10 @@ int main(int argc, char * argv[])
 {
     yarp::os::Property detectorOptions {
         {"device", yarp::os::Value("DnnDetector")},
-        {"trainedModel", yarp::os::Value("yolov3-tiny/yolov3-tiny.weights")},
-        {"configDNNModel", yarp::os::Value("yolov3-tiny/yolov3-tiny.cfg")},
+        {"trainedModel", yarp::os::Value("yolo/yolov8n.onnx")},
+        {"configDNNModel", yarp::os::Value("")},
         {"classesTrainedModel", yarp::os::Value("coco-object-categories.txt")},
-        {"framework", yarp::os::Value("darknet")},
+        {"framework", yarp::os::Value("onnx")},
         {"backend", yarp::os::Value("default")},
         {"target", yarp::os::Value("cpu")}
     };
@@ -62,12 +62,12 @@ int main(int argc, char * argv[])
 
     const auto * detectedObject = detectedObjects.get(0).asList();
 
-    yInfo() << "tlx:" << detectedObject->find("tlx").asInt32(); // 102
-    yInfo() << "tly:" << detectedObject->find("tly").asInt32(); // 21
-    yInfo() << "brx:" << detectedObject->find("brx").asInt32(); // 264
-    yInfo() << "bry:" << detectedObject->find("bry").asInt32(); // 250
+    yInfo() << "tlx:" << detectedObject->find("tlx").asInt32(); // 71
+    yInfo() << "tly:" << detectedObject->find("tly").asInt32(); // 30
+    yInfo() << "brx:" << detectedObject->find("brx").asInt32(); // 304
+    yInfo() << "bry:" << detectedObject->find("bry").asInt32(); // 252
 
-    yInfo() << "confidence:" << detectedObject->find("confidence").asFloat64(); // 0.250131
+    yInfo() << "confidence:" << detectedObject->find("confidence").asFloat64(); // 0.873415
     yInfo() << "category:" << detectedObject->find("category").asString(); // teddy bear <3
 
     return 0;
