@@ -23,7 +23,10 @@ int main(int argc, char * argv[])
         {"device", yarp::os::Value("DnnDetector")},
         {"trainedModel", yarp::os::Value("yolov3-tiny/yolov3-tiny.weights")},
         {"configDNNModel", yarp::os::Value("yolov3-tiny/yolov3-tiny.cfg")},
-        {"classesTrainedModel", yarp::os::Value("coco-object-categories.txt")}
+        {"classesTrainedModel", yarp::os::Value("coco-object-categories.txt")},
+        {"framework", yarp::os::Value("darknet")},
+        {"backend", yarp::os::Value("default")},
+        {"target", yarp::os::Value("cpu")}
     };
 
     yarp::dev::PolyDriver detectorDevice(detectorOptions);

@@ -8,6 +8,9 @@ detectorOptions.put("device", "DnnDetector")
 detectorOptions.put("trainedModel", "yolov3-tiny/yolov3-tiny.weights")
 detectorOptions.put("configDNNModel", "yolov3-tiny/yolov3-tiny.cfg")
 detectorOptions.put("classesTrainedModel", "coco-object-categories.txt")
+detectorOptions.put("framework", "darknet")
+detectorOptions.put("backend", "default")
+detectorOptions.put("target", "cpu")
 
 detectorDevice = yarp.PolyDriver(detectorOptions)
 
