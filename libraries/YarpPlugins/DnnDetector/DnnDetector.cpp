@@ -167,15 +167,16 @@ void DnnDetector::preprocess(const cv::Mat & frame)
 
         resized.copyTo(letterboxed(cv::Rect(letterboxPadX, letterboxPadY, resized.cols, resized.rows)));
 
-        cv::dnn::blobFromImage(letterboxed, blob, 1.0, cv::Size(inputSize, inputSize),
-                               cv::Scalar(), true, false, CV_32F);
+        cv::dnn::blobFromImage(letterboxed, blob, m_scale, cv::Size(inputSize, inputSize),
+                               mean, true, false, CV_32F);
+
+        net.setInput(blob, "", 1.0, cv::Scalar());
     }
     else
     {
         cv::dnn::blobFromImage(frame, blob, 1.0, frame.size(), cv::Scalar(), true, false, CV_8U);
+        net.setInput(blob, "", m_scale, mean);
     }
-
-    net.setInput(blob, "", m_scale, mean);
 
     if (!usingOnnxModel && net.getLayer(0)->outputNameToIndex("im_info") != -1) // Faster-RCNN or R-FCN
     {
