@@ -1,11 +1,8 @@
 // -*- mode:C++; tab-width:4; c-basic-offset:4; indent-tabs-mode:nil -*-
 
 /**
- *
  * @ingroup vision_programs
- *
- * \defgroup voxelOccupancyDetection voxelOccupancyDetection
- *
+ * @defgroup voxelOccupancyDetection voxelOccupancyDetection
  * @brief Creates an instance of roboticslab::VoxelOccupancyDetection.
  *
  * @section voxelOccupancyDetection_options VoxelOccupancyDetection options:
@@ -20,7 +17,6 @@
  * |RGBDLocal    |if accesing remote, local port name    | /voxelOccupancyDetection |
  * |RGBDRemote   |if accesing remote, remote port name   | /rgbd                    |
  * |watchdog     |                                       | 2.000000                 |
- *
  *
  * @section segmentorthread_options SegmentorThread options:
  *
@@ -40,33 +36,39 @@
  * |rateMs               |                               |20                    |
  * |seeBounding          |0=none,1=box,2=contour,3=both  |3                     |
  * |threshold            |                               |55                    |
- *
- *
  */
 
 #include "VoxelOccupancyDetection.hpp"
 
-int main(int argc, char** argv) {
-
+int main(int argc, char * argv[])
+{
     yarp::os::ResourceFinder rf;
-    rf.setVerbose(true);
     rf.setDefaultContext("voxelOccupancyDetection");
     rf.setDefaultConfigFile("voxelOccupancyDetection.ini");
     rf.configure(argc, argv);
 
     roboticslab::VoxelOccupancyDetection mod;
-    if(rf.check("help")) {
+
+    if (rf.check("help"))
+    {
         return mod.runModule(rf);
     }
 
-    printf("Run \"%s --help\" for options.\n",argv[0]);
-    printf("%s checking for yarp network... ",argv[0]);
-    fflush(stdout);
+    std::printf("Run \"%s --help\" for options.\n", argv[0]);
+    std::printf("%s checking for yarp network... ", argv[0]);
+    std::fflush(stdout);
+
     yarp::os::Network yarp;
-    if (!yarp.checkNetwork()) {
-        fprintf(stderr,"[fail]\n%s found no yarp network (try running \"yarpserver &\"), bye!\n",argv[0]);
+
+    if (!yarp.checkNetwork())
+    {
+        std::fprintf(stderr, "[fail]\n%s found no yarp network (try running \"yarpserver &\"), bye!\n", argv[0]);
         return 1;
-    } else printf("[ok]\n");
+    }
+    else
+    {
+        std::printf("[ok]\n");
+    }
 
     return mod.runModule(rf);
 }

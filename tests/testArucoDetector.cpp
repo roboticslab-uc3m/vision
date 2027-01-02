@@ -113,7 +113,6 @@ TEST_F(ArucoDetectorTest, ArucoDetector1)
 TEST_F(ArucoDetectorTest, ArucoDetector2)
 {
     yarp::os::ResourceFinder rf;
-    rf.setVerbose(false);
     rf.setDefaultContext("ArucoDetector");
     std::string arucoFullName = rf.findFileByName("tests/aruco.png");
     ASSERT_FALSE(arucoFullName.empty());

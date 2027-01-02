@@ -113,7 +113,6 @@ TEST_F(QrDetectorTest, QrDetector1)
 TEST_F(QrDetectorTest, QrDetector2)
 {
     yarp::os::ResourceFinder rf;
-    rf.setVerbose(false);
     rf.setDefaultContext("QrDetector");
     std::string qrFullName = rf.findFileByName("tests/rdqr.png");
     ASSERT_FALSE(qrFullName.empty());
